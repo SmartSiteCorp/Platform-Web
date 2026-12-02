@@ -9,11 +9,11 @@ import type { ArWorkspaceController } from "./use-ar-workspace";
 export function ArModelLibrary({ workspace }: { readonly workspace: ArWorkspaceController }) {
   const { state } = workspace;
   return (
-    <Card>
-      <CardHeader>
+    <Card className="xl:min-h-full xl:rounded-none xl:border-0 xl:shadow-none">
+      <CardHeader className="p-4 pb-3">
         <CardTitle>Maquettes du chantier</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-5">
+      <CardContent className="space-y-5 p-4 pt-0">
         <div className="space-y-2">
           <Label className="flex items-center gap-2" htmlFor="ifc-import">
             <Upload aria-hidden="true" className="h-4 w-4" />
@@ -41,7 +41,9 @@ export function ArModelLibrary({ workspace }: { readonly workspace: ArWorkspaceC
             aria-label="Actualiser la bibliothèque"
             className="h-9 px-2"
             disabled={state.busy}
-            onClick={() => { workspace.retry(); }}
+            onClick={() => {
+              workspace.retry();
+            }}
             variant="secondary"
           >
             <RefreshCw aria-hidden="true" className="h-4 w-4" />
