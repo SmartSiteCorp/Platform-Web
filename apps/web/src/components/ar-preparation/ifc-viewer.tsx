@@ -50,7 +50,7 @@ export default function IfcViewer({ group, points, selecting, onPoint }: IfcView
     }
   }, [points, selecting]);
   return (
-    <div className="relative h-[420px] min-w-0 overflow-hidden rounded-md border border-border bg-muted lg:h-[600px]">
+    <div className="relative h-[70vh] min-h-[420px] min-w-0 overflow-hidden bg-muted xl:h-full xl:min-h-0">
       <div aria-label="Visualiseur BIM 3D" className="h-full w-full touch-none" ref={host} />
       {error ? (
         <p

@@ -10,8 +10,8 @@ export function ArReferenceEditor({ workspace }: { readonly workspace: ArWorkspa
   const { state } = workspace;
   const invalid = validateArPoints(state.points);
   return (
-    <Card>
-      <CardHeader>
+    <Card className="xl:min-h-full xl:rounded-none xl:border-0 xl:shadow-none">
+      <CardHeader className="p-4 pb-3">
         <div className="flex items-center justify-between gap-3">
           <CardTitle>Points de référence</CardTitle>
           <Badge tone="muted">{state.points.length}/3</Badge>
@@ -20,7 +20,7 @@ export function ArReferenceEditor({ workspace }: { readonly workspace: ArWorkspa
           Choisissez trois coins fixes, espacés et non alignés, reconnaissables sur le chantier.
         </p>
       </CardHeader>
-      <CardContent className="space-y-5">
+      <CardContent className="space-y-5 p-4 pt-0">
         <fieldset className="space-y-4" disabled={state.busy || !state.model}>
           <legend className="sr-only">Repères de recalage</legend>
           {(["A", "B", "C"] as const).map((label, index) => (
@@ -65,7 +65,9 @@ export function ArReferenceEditor({ workspace }: { readonly workspace: ArWorkspa
           <Button
             className="h-auto min-h-11 w-full py-2"
             disabled={Boolean(invalid) || !state.name.trim()}
-            onClick={() => { workspace.save(); }}
+            onClick={() => {
+              workspace.save();
+            }}
           >
             Sauvegarder la configuration
           </Button>
