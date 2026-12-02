@@ -157,6 +157,50 @@ export type UpdateOrganizationUserRolesRequestDto = {
     roleCodes: Array<string>;
 };
 
+export type ArModelResponseDto = {
+    id: string;
+    name: string;
+    createdAt: string;
+};
+
+export type ArCoordinateSystemDto = {
+    unit: 'meter';
+    upAxis: 'Y';
+    handedness: 'right';
+    modelToViewer: Array<number>;
+};
+
+export type ArPositionDto = {
+    x: number;
+    y: number;
+    z: number;
+};
+
+export type ArReferencePointDto = {
+    label: 'A' | 'B' | 'C';
+    description: string;
+    position: ArPositionDto;
+    expressId: number;
+    vertexIndex: number;
+    snapKind?: 'vertex' | 'intersection';
+    otherExpressId?: number;
+};
+
+export type CreateArConfigurationDto = {
+    schemaVersion: 1;
+    modelId: string;
+    name: string;
+    coordinateSystem: ArCoordinateSystemDto;
+    points: Array<ArReferencePointDto>;
+};
+
+export type ArConfigurationResponseDto = {
+    id: string;
+    name: string;
+    createdAt: string;
+    payload: CreateArConfigurationDto;
+};
+
 export type ArchitectDashboardStatsResponseDto = {
     accessibleProjectsCount: number;
     ifcFilesCount: number;
@@ -1051,6 +1095,71 @@ export type OrganizationUserRolesControllerRemoveUserRoleResponses = {
 };
 
 export type OrganizationUserRolesControllerRemoveUserRoleResponse = OrganizationUserRolesControllerRemoveUserRoleResponses[keyof OrganizationUserRolesControllerRemoveUserRoleResponses];
+
+export type ArPreparationControllerListData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models';
+};
+
+export type ArPreparationControllerListResponses = {
+    200: Array<ArModelResponseDto>;
+};
+
+export type ArPreparationControllerListResponse = ArPreparationControllerListResponses[keyof ArPreparationControllerListResponses];
+
+export type ArPreparationControllerUploadData = {
+    body: {
+        file: Blob | File;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models';
+};
+
+export type ArPreparationControllerUploadResponses = {
+    201: ArModelResponseDto;
+};
+
+export type ArPreparationControllerUploadResponse = ArPreparationControllerUploadResponses[keyof ArPreparationControllerUploadResponses];
+
+export type ArPreparationControllerFileData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/file';
+};
+
+export type ArPreparationControllerFileResponses = {
+    200: unknown;
+};
+
+export type ArPreparationControllerConfigurationsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/configurations';
+};
+
+export type ArPreparationControllerConfigurationsResponses = {
+    200: Array<ArConfigurationResponseDto>;
+};
+
+export type ArPreparationControllerConfigurationsResponse = ArPreparationControllerConfigurationsResponses[keyof ArPreparationControllerConfigurationsResponses];
+
+export type ArPreparationControllerSaveData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/configurations';
+};
+
+export type ArPreparationControllerSaveResponses = {
+    201: ArConfigurationResponseDto;
+};
+
+export type ArPreparationControllerSaveResponse = ArPreparationControllerSaveResponses[keyof ArPreparationControllerSaveResponses];
 
 export type DashboardControllerGetArchitectDashboardData = {
     body?: never;

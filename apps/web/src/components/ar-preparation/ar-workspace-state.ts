@@ -1,0 +1,63 @@
+import type { ArModel, ArReferencePoint, ArSavedConfiguration } from "@smartsite/shared";
+import type { Group } from "three";
+import type { ArPreparationClient } from "@/lib/ar-preparation";
+import { disposeIfc, loadIfc } from "./ifc-loader";
+
+export interface ArWorkspaceState {
+  models: ArModel[];
+  model: ArModel | null;
+  group: Group | null;
+  matrix: number[];
+  points: ArReferencePoint[];
+  configurations: ArSavedConfiguration[];
+  name: string;
+  busy: boolean;
+  dirty: boolean;
+  selecting: boolean;
+  error: string;
+  message: string;
+}
+
+export const initialWorkspace: ArWorkspaceState = {
+  models: [],
+  model: null,
+  group: null,
+  matrix: [],
+  points: [],
+  configurations: [],
+  name: "Recalage principal",
+  busy: true,
+  dirty: false,
+  selecting: true,
+  error: "",
+  message: "Chargement de la bibliothèque…",
+};
+
+export async function openArModel(
+  client: ArPreparationClient,
+  model: ArModel,
+): Promise<Partial<ArWorkspaceState>> {
+  const [bytes, configurations] = await Promise.all([
+    client.file(model.id),
+    client.configurations(model.id),
+  ]);
+  const loaded = await loadIfc(bytes);
+  return {
+    model,
+    group: loaded.group,
+    matrix: loaded.matrix,
+    configurations,
+    points: [],
+    name: "Recalage principal",
+    dirty: false,
+    message: "Modèle prêt. Sélectionnez les repères A, B puis C.",
+  };
+}
+
+export function disposeWorkspaceResult(result: Partial<ArWorkspaceState>) {
+  if (result.group) disposeIfc(result.group);
+}
+
+export function confirmDiscard(dirty: boolean) {
+  return !dirty || window.confirm("Abandonner les modifications AR non enregistrées ?");
+}

@@ -111,6 +111,7 @@ describe("SitePage - session", () => {
 
     expect(await screen.findByRole("heading", { name: "Fiche chantier" })).toBeInTheDocument();
     expect(screen.getByText("Intervenants")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Préparation AR" })).toBeInTheDocument();
   });
 
   it("affiche les taches assignees pour un ouvrier", async () => {
