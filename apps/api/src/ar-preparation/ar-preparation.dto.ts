@@ -12,6 +12,7 @@ import {
   IsString,
   IsUUID,
   MaxLength,
+  Max,
   Min,
   MinLength,
   ValidateNested,
@@ -57,7 +58,39 @@ class ArCoordinateSystemDto {
   public modelToViewer!: number[];
 }
 
+class ArTagIdsDto {
+  @ApiProperty({ type: Number }) @IsInt() @Min(0) @Max(586) public A!: number;
+  @ApiProperty({ type: Number }) @IsInt() @Min(0) @Max(586) public B!: number;
+  @ApiProperty({ type: Number }) @IsInt() @Min(0) @Max(586) public C!: number;
+}
+
+class ArAprilTagsDto {
+  @ApiProperty({ enum: ["tag36h11"] }) @Equals("tag36h11") public family!: "tag36h11";
+  @ApiProperty({ type: Number }) @IsNumber() @Min(0.01) @Max(2) public sizeMeters!: number;
+  @ApiProperty({ type: ArTagIdsDto })
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => ArTagIdsDto)
+  public ids!: ArTagIdsDto;
+}
+
+class ArCalibrationDto {
+  @ApiProperty({ enum: ["on-device", "apriltag", "lidar-assisted"] })
+  @IsIn(["on-device", "apriltag", "lidar-assisted"])
+  public mode!: "on-device" | "apriltag" | "lidar-assisted";
+  @ApiProperty({ type: ArAprilTagsDto })
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => ArAprilTagsDto)
+  public aprilTags!: ArAprilTagsDto;
+}
+
 export class CreateArConfigurationDto {
+  @ApiPropertyOptional({ type: ArCalibrationDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => ArCalibrationDto)
+  public calibration?: ArCalibrationDto;
   @ApiProperty({ enum: [1] }) @Equals(1) public schemaVersion!: 1;
   @ApiProperty({ type: String }) @IsUUID("4") public modelId!: string;
   @ApiProperty({ type: String }) @IsString() @MinLength(1) @MaxLength(150) public name!: string;

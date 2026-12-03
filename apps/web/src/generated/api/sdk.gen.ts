@@ -126,7 +126,7 @@ export const organizationUserRolesControllerRemoveUserRole = <ThrowOnError exten
     ...options
 });
 
-export const arPreparationControllerList = <ThrowOnError extends boolean = false>(options?: Options<ArPreparationControllerListData, ThrowOnError>) => (options?.client ?? client).get<ArPreparationControllerListResponses, unknown, ThrowOnError>({
+export const arPreparationControllerList = <ThrowOnError extends boolean = false>(options: Options<ArPreparationControllerListData, ThrowOnError>) => (options.client ?? client).get<ArPreparationControllerListResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/api/sites/{siteId}/ar-preparation/models',
     ...options
@@ -143,22 +143,26 @@ export const arPreparationControllerUpload = <ThrowOnError extends boolean = fal
     }
 });
 
-export const arPreparationControllerFile = <ThrowOnError extends boolean = false>(options?: Options<ArPreparationControllerFileData, ThrowOnError>) => (options?.client ?? client).get<ArPreparationControllerFileResponses, unknown, ThrowOnError>({
+export const arPreparationControllerFile = <ThrowOnError extends boolean = false>(options: Options<ArPreparationControllerFileData, ThrowOnError>) => (options.client ?? client).get<ArPreparationControllerFileResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/file',
     ...options
 });
 
-export const arPreparationControllerConfigurations = <ThrowOnError extends boolean = false>(options?: Options<ArPreparationControllerConfigurationsData, ThrowOnError>) => (options?.client ?? client).get<ArPreparationControllerConfigurationsResponses, unknown, ThrowOnError>({
+export const arPreparationControllerConfigurations = <ThrowOnError extends boolean = false>(options: Options<ArPreparationControllerConfigurationsData, ThrowOnError>) => (options.client ?? client).get<ArPreparationControllerConfigurationsResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/configurations',
     ...options
 });
 
-export const arPreparationControllerSave = <ThrowOnError extends boolean = false>(options?: Options<ArPreparationControllerSaveData, ThrowOnError>) => (options?.client ?? client).post<ArPreparationControllerSaveResponses, unknown, ThrowOnError>({
+export const arPreparationControllerSave = <ThrowOnError extends boolean = false>(options: Options<ArPreparationControllerSaveData, ThrowOnError>) => (options.client ?? client).post<ArPreparationControllerSaveResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/configurations',
-    ...options
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 export const dashboardControllerGetArchitectDashboard = <ThrowOnError extends boolean = false>(options?: Options<DashboardControllerGetArchitectDashboardData, ThrowOnError>) => (options?.client ?? client).get<DashboardControllerGetArchitectDashboardResponses, DashboardControllerGetArchitectDashboardErrors, ThrowOnError>({

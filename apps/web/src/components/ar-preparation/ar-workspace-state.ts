@@ -1,4 +1,10 @@
-import type { ArModel, ArReferencePoint, ArSavedConfiguration } from "@smartsite/shared";
+import {
+  defaultArCalibration,
+  type ArCalibration,
+  type ArModel,
+  type ArReferencePoint,
+  type ArSavedConfiguration,
+} from "@smartsite/shared";
 import type { Group } from "three";
 import type { ArPreparationClient } from "@/lib/ar-preparation";
 import { disposeIfc, loadIfc } from "./ifc-loader";
@@ -9,6 +15,7 @@ export interface ArWorkspaceState {
   group: Group | null;
   matrix: number[];
   points: ArReferencePoint[];
+  calibration: ArCalibration;
   configurations: ArSavedConfiguration[];
   name: string;
   busy: boolean;
@@ -24,6 +31,7 @@ export const initialWorkspace: ArWorkspaceState = {
   group: null,
   matrix: [],
   points: [],
+  calibration: defaultArCalibration(),
   configurations: [],
   name: "Recalage principal",
   busy: true,
@@ -48,6 +56,7 @@ export async function openArModel(
     matrix: loaded.matrix,
     configurations,
     points: [],
+    calibration: defaultArCalibration(),
     name: "Recalage principal",
     dirty: false,
     message: "Modèle prêt. Sélectionnez les repères A, B puis C.",

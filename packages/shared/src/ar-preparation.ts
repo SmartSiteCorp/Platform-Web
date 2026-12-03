@@ -1,3 +1,33 @@
+export interface ArCalibration {
+  mode: "on-device" | "apriltag" | "lidar-assisted";
+  aprilTags: {
+    family: "tag36h11";
+    sizeMeters: number;
+    ids: { A: number; B: number; C: number };
+  };
+}
+
+export function defaultArCalibration(): ArCalibration {
+  return {
+    mode: "on-device",
+    aprilTags: { family: "tag36h11", sizeMeters: 0.2, ids: { A: 0, B: 1, C: 2 } },
+  };
+}
+
+export function validateArCalibration(calibration: ArCalibration): string | null {
+  const { aprilTags } = calibration;
+  if (
+    !Number.isFinite(aprilTags.sizeMeters) ||
+    aprilTags.sizeMeters < 0.01 ||
+    aprilTags.sizeMeters > 2
+  )
+    return "La taille du marqueur doit être comprise entre 1 et 200 cm.";
+  const ids = [aprilTags.ids.A, aprilTags.ids.B, aprilTags.ids.C];
+  if (ids.some((id) => !Number.isInteger(id) || id < 0 || id > 586) || new Set(ids).size !== 3)
+    return "Choisissez trois identifiants AprilTag différents entre 0 et 586.";
+  return null;
+}
+
 export interface ArReferencePoint {
   label: "A" | "B" | "C";
   description: string;
@@ -19,6 +49,7 @@ export interface ArConfiguration {
     modelToViewer: number[];
   };
   points: ArReferencePoint[];
+  calibration?: ArCalibration;
 }
 
 export interface ArModel {

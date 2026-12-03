@@ -163,6 +163,23 @@ export type ArModelResponseDto = {
     createdAt: string;
 };
 
+export type ArTagIdsDto = {
+    A: number;
+    B: number;
+    C: number;
+};
+
+export type ArAprilTagsDto = {
+    family: 'tag36h11';
+    sizeMeters: number;
+    ids: ArTagIdsDto;
+};
+
+export type ArCalibrationDto = {
+    mode: 'on-device' | 'apriltag' | 'lidar-assisted';
+    aprilTags: ArAprilTagsDto;
+};
+
 export type ArCoordinateSystemDto = {
     unit: 'meter';
     upAxis: 'Y';
@@ -187,6 +204,7 @@ export type ArReferencePointDto = {
 };
 
 export type CreateArConfigurationDto = {
+    calibration?: ArCalibrationDto;
     schemaVersion: 1;
     modelId: string;
     name: string;
@@ -1098,7 +1116,9 @@ export type OrganizationUserRolesControllerRemoveUserRoleResponse = Organization
 
 export type ArPreparationControllerListData = {
     body?: never;
-    path?: never;
+    path: {
+        siteId: string;
+    };
     query?: never;
     url: '/api/sites/{siteId}/ar-preparation/models';
 };
@@ -1113,7 +1133,9 @@ export type ArPreparationControllerUploadData = {
     body: {
         file: Blob | File;
     };
-    path?: never;
+    path: {
+        siteId: string;
+    };
     query?: never;
     url: '/api/sites/{siteId}/ar-preparation/models';
 };
@@ -1126,7 +1148,10 @@ export type ArPreparationControllerUploadResponse = ArPreparationControllerUploa
 
 export type ArPreparationControllerFileData = {
     body?: never;
-    path?: never;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
     query?: never;
     url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/file';
 };
@@ -1137,7 +1162,10 @@ export type ArPreparationControllerFileResponses = {
 
 export type ArPreparationControllerConfigurationsData = {
     body?: never;
-    path?: never;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
     query?: never;
     url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/configurations';
 };
@@ -1149,8 +1177,11 @@ export type ArPreparationControllerConfigurationsResponses = {
 export type ArPreparationControllerConfigurationsResponse = ArPreparationControllerConfigurationsResponses[keyof ArPreparationControllerConfigurationsResponses];
 
 export type ArPreparationControllerSaveData = {
-    body?: never;
-    path?: never;
+    body: CreateArConfigurationDto;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
     query?: never;
     url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/configurations';
 };
