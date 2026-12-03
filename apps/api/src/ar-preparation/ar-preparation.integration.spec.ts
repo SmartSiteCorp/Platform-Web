@@ -3,6 +3,7 @@ import type { INestApplication } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { Test } from "@nestjs/testing";
 import type { ArConfiguration, ArModel, ArSavedConfiguration } from "@smartsite/shared";
+import { defaultArCalibration } from "@smartsite/shared";
 import { readFile, unlink } from "node:fs/promises";
 import type { Server } from "node:http";
 import { join } from "node:path";
@@ -164,6 +165,34 @@ it("sauvegarde deux versions et recharge les points, descriptions et coordonnée
   expect(JSON.parse(list.text)).toEqual([b, a]);
 });
 
+it("conserve les points lors du changement de méthode et restitue les marqueurs", async () => {
+  for (const mode of ["on-device", "apriltag", "lidar-assisted"] as const) {
+    const body = { ...payload(), calibration: { ...defaultArCalibration(), mode } };
+    const response = await request(app.getHttpServer())
+      .post(url(`/${model.id}/configurations`))
+      .set("Authorization", auth())
+      .send(body)
+      .expect(201);
+    expect((JSON.parse(response.text) as ArSavedConfiguration).payload).toEqual(body);
+  }
+});
+
+it("refuse les paramètres de calibration invalides", async () => {
+  const calibration = defaultArCalibration();
+  for (const invalid of [
+    { ...calibration, mode: "unknown" },
+    { ...calibration, aprilTags: {} },
+    { ...calibration, aprilTags: { ...calibration.aprilTags, sizeMeters: 0 } },
+    { ...calibration, aprilTags: { ...calibration.aprilTags, ids: { A: 1, B: 1, C: 2 } } },
+  ]) {
+    await request(app.getHttpServer())
+      .post(url(`/${model.id}/configurations`))
+      .set("Authorization", auth())
+      .send({ ...payload(), calibration: invalid })
+      .expect(400);
+  }
+});
+
 it("refuse les repères alignés, les champs imbriqués manquants et les matrices invalides", async () => {
   const body = payload();
   body.points = body.points.map((point, index) => ({
@@ -214,14 +243,12 @@ it("interdit l’accès à un administrateur sans appartenance au chantier", asy
   const user = await createOrganizationUser(db, account.response.organization.id, [
     "administrateur",
   ]);
-  const token = app
-    .get(JwtService)
-    .sign({
-      sub: user.id,
-      organizationId: account.response.organization.id,
-      roles: ["administrateur"],
-      email: "ar-test@smartsite.test",
-    });
+  const token = app.get(JwtService).sign({
+    sub: user.id,
+    organizationId: account.response.organization.id,
+    roles: ["administrateur"],
+    email: "ar-test@smartsite.test",
+  });
   await request(app.getHttpServer()).get(url()).set("Authorization", `Bearer ${token}`).expect(403);
 });
 

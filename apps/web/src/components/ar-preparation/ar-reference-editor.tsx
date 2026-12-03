@@ -1,4 +1,5 @@
-import { validateArPoints, type ArReferencePoint } from "@smartsite/shared";
+import { validateArCalibration, validateArPoints, type ArReferencePoint } from "@smartsite/shared";
+import { ArCalibrationEditor } from "./ar-calibration-editor";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,7 +9,7 @@ import type { ArWorkspaceController } from "./use-ar-workspace";
 
 export function ArReferenceEditor({ workspace }: { readonly workspace: ArWorkspaceController }) {
   const { state } = workspace;
-  const invalid = validateArPoints(state.points);
+  const invalid = validateArPoints(state.points) ?? validateArCalibration(state.calibration);
   return (
     <Card className="xl:min-h-full xl:rounded-none xl:border-0 xl:shadow-none">
       <CardHeader className="p-4 pb-3">
@@ -46,6 +47,7 @@ export function ArReferenceEditor({ workspace }: { readonly workspace: ArWorkspa
           >
             Retirer le dernier point
           </Button>
+          <ArCalibrationEditor workspace={workspace} />
           <div className="space-y-2">
             <Label htmlFor="ar-config-name">Nom de la configuration</Label>
             <Input

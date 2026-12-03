@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   validateArPoints,
+  validateArCalibration,
+  defaultArCalibration,
   type ArReferencePoint,
   type ArSavedConfiguration,
   type ArModel,
@@ -37,8 +39,15 @@ export function useArWorkspace(client: ArPreparationClient) {
             message: "Importez un IFC ou ouvrez une maquette du chantier.",
           });
       })
-      .catch((error) => {
-        if (!cancelled) patch({ error: error instanceof Error ? error.message : "La bibliothèque est indisponible.", busy: false, message: "" });
+      // Promise rejections can contain any value; narrow before reading their message.
+      // eslint-disable-next-line no-restricted-syntax
+      .catch((error: unknown) => {
+        if (!cancelled)
+          patch({
+            error: error instanceof Error ? error.message : "La bibliothèque est indisponible.",
+            busy: false,
+            message: "",
+          });
       });
     return () => {
       cancelled = true;
@@ -116,6 +125,7 @@ function createActions(
       if (!confirmDiscard(state.dirty)) return;
       patch({
         points: configuration.payload.points,
+        calibration: configuration.payload.calibration ?? defaultArCalibration(),
         matrix: configuration.payload.coordinateSystem.modelToViewer,
         name: configuration.name,
         dirty: false,
@@ -146,7 +156,7 @@ async function saveConfiguration(
   execute: Execute,
 ) {
   if (!state.model) return;
-  const invalid = validateArPoints(state.points);
+  const invalid = validateArPoints(state.points) ?? validateArCalibration(state.calibration);
   if (invalid || !state.name.trim()) {
     patch({ error: invalid ?? "Donnez un nom à la configuration." });
     return;
@@ -164,6 +174,7 @@ async function saveConfiguration(
         modelToViewer: state.matrix,
       },
       points: state.points,
+      calibration: state.calibration,
     });
     return {
       configurations: [saved, ...state.configurations],

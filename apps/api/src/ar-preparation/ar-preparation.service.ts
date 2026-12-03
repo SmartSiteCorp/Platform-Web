@@ -8,7 +8,7 @@ import {
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { validateArPoints } from "@smartsite/shared";
+import { validateArPoints, validateArCalibration } from "@smartsite/shared";
 import type { AccessTokenPayload } from "../auth/auth.types.js";
 import { OrganizationsService } from "../organizations/organizations.service.js";
 import { ArPreparationRepository } from "./ar-preparation.repository.js";
@@ -88,7 +88,9 @@ export class ArPreparationService {
   ) {
     await this.assertAccess(siteId, user);
     await this.requireModel(siteId, modelId);
-    const invalid = validateArPoints(body.points);
+    const invalid =
+      validateArPoints(body.points) ??
+      (body.calibration ? validateArCalibration(body.calibration) : null);
     const invalidSnap = body.points.some((point) =>
       point.snapKind === "intersection"
         ? point.vertexIndex !== -1 || !point.otherExpressId
@@ -102,6 +104,7 @@ export class ArPreparationService {
       modelId: body.modelId,
       coordinateSystem: body.coordinateSystem,
       points: body.points,
+      ...(body.calibration ? { calibration: body.calibration } : {}),
       name: body.name.trim(),
     });
   }
