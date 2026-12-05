@@ -1,5 +1,7 @@
 import * as T from "three";
 import { IfcAPI, type PlacedGeometry } from "web-ifc";
+import { readIfcImportMetadata } from "@smartsite/shared/ifc";
+import type { IfcImportMetadata } from "@smartsite/shared";
 
 export async function loadIfc(bytes: Uint8Array, wasmPath = "/ifc/") {
   const api = new IfcAPI();
@@ -19,7 +21,8 @@ export async function loadIfc(bytes: Uint8Array, wasmPath = "/ifc/") {
       }
     });
     if (!group.children.length) throw new Error("Aucune géométrie affichable dans cet IFC.");
-    return { group, matrix: api.GetCoordinationMatrix(id) };
+    const physical = physicalMetadata(api, id, group);
+    return { group, matrix: api.GetCoordinationMatrix(id), ...physical };
   } catch (error) {
     disposeIfc(group);
     throw error;
@@ -27,6 +30,25 @@ export async function loadIfc(bytes: Uint8Array, wasmPath = "/ifc/") {
     if (modelId !== undefined && modelId >= 0) api.CloseModel(modelId);
     api.Dispose();
   }
+}
+
+function physicalMetadata(api: IfcAPI, id: number, group: T.Group) {
+  let metadata: IfcImportMetadata | null = null;
+  let metadataError: string | null = null;
+  try {
+    metadata = readIfcImportMetadata(
+      api,
+      id,
+      group.children.map((mesh) => Number(mesh.userData.expressId)),
+    );
+    const supports = new Map(metadata.supports.map((support) => [support.expressId, support]));
+    for (const mesh of group.children)
+      mesh.userData.support = supports.get(Number(mesh.userData.expressId));
+  } catch (error) {
+    // Keep historical A/B/C geometry usable even if physical preparation cannot be validated.
+    metadataError = error instanceof Error ? error.message : "Métadonnées IFC indisponibles.";
+  }
+  return { metadata, metadataError };
 }
 
 function createIfcMesh(api: IfcAPI, modelId: number, placed: PlacedGeometry) {

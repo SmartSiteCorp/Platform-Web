@@ -1,0 +1,17 @@
+{
+  "contract": "smartsite.physical-marker-placement",
+  "schemaVersion": 1,
+  "modelRevisionId": "reference-mm-revision-1",
+  "coordinateSystem": {
+    "frame": "ifc-world-y-up-v1",
+    "unit": "meter",
+    "upAxis": "Y",
+    "handedness": "right"
+  },
+  "bimMarker": {
+    "position": { "x": 10, "y": 1.5, "z": -20 },
+    "rotation": { "x": 0, "y": 0, "z": 0, "w": 1 }
+  },
+  "symbol": { "widthMeters": 0.2, "heightMeters": 0.2 },
+  "pattern": { "type": "apriltag", "family": "tag36h11", "tagId": 42 }
+}

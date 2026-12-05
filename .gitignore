@@ -21,3 +21,7 @@ apps/api/openapi.json
 
 # WASM copied from the installed web-ifc version before dev/build
 apps/web/public/ifc/
+
+# Isolated physical-marker browser smoke test
+.tmp/ar-physical-smoke/
+apps/web/.next-physical-smoke/

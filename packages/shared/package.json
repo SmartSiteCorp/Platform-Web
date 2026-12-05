@@ -9,6 +9,10 @@
     ".": {
       "import": "./dist/src/index.js",
       "types": "./dist/src/index.d.ts"
+    },
+    "./ifc": {
+      "import": "./dist/src/ifc/index.js",
+      "types": "./dist/src/ifc/index.d.ts"
     }
   },
   "scripts": {
@@ -17,6 +21,9 @@
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest"
+  },
+  "dependencies": {
+    "web-ifc": "0.0.77"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",

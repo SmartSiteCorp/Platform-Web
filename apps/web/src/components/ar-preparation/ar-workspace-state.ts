@@ -4,16 +4,20 @@ import {
   type ArModel,
   type ArReferencePoint,
   type ArSavedConfiguration,
+  type IfcImportMetadata,
 } from "@smartsite/shared";
 import type { Group } from "three";
 import type { ArPreparationClient } from "@/lib/ar-preparation";
 import { disposeIfc, loadIfc } from "./ifc-loader";
+import { ifcFileHash } from "./ifc-file-hash";
 
 export interface ArWorkspaceState {
   models: ArModel[];
   model: ArModel | null;
   group: Group | null;
   matrix: number[];
+  ifcMetadata: IfcImportMetadata | null;
+  ifcHash: string | null;
   points: ArReferencePoint[];
   calibration: ArCalibration;
   configurations: ArSavedConfiguration[];
@@ -30,6 +34,8 @@ export const initialWorkspace: ArWorkspaceState = {
   model: null,
   group: null,
   matrix: [],
+  ifcMetadata: null,
+  ifcHash: null,
   points: [],
   calibration: defaultArCalibration(),
   configurations: [],
@@ -50,10 +56,13 @@ export async function openArModel(
     client.configurations(model.id),
   ]);
   const loaded = await loadIfc(bytes);
+  const ifcHash = await ifcFileHash(bytes).catch(() => null);
   return {
     model,
     group: loaded.group,
     matrix: loaded.matrix,
+    ifcMetadata: loaded.metadata,
+    ifcHash,
     configurations,
     points: [],
     calibration: defaultArCalibration(),

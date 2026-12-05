@@ -1,5 +1,16 @@
 # Platform-Web
 
+Le placement surfacique des marqueurs physiques QR Code et AprilTag est décrit dans
+[le guide du lot 1C](docs/ar-physical-markers-phase-1c.md), avec la procédure explicite
+de migration PostgreSQL en développement et un parcours de test manuel sur le
+[mur IFC avec ouverture](fixtures/ar/installation-wall-m.ifc).
+Le [guide du lot 1D](docs/ar-physical-markers-phase-1d.md) couvre les cotations,
+le verrouillage et l'accrochage en vue BIM.
+Le [guide du lot 1E](docs/ar-physical-markers-phase-1e.md) décrit les fiches
+d'installation et le contrôle de l'impression à taille réelle.
+Le [bilan de phase 1](docs/ar-physical-markers-phase-1f.md) présente la fixture de
+référence, les conventions spatiales et la vérification intégrée.
+
 SmartSite web platform monorepo.
 
 ## Objectif

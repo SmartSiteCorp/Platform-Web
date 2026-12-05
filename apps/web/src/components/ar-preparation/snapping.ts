@@ -88,7 +88,7 @@ export function createSnapper(root: T.Object3D) {
   root.traverseVisible((object) => {
     if (object instanceof T.Mesh) {
       const mesh = object as T.Mesh;
-      if (mesh.geometry.getAttribute("position")) meshes.push(mesh);
+      if (mesh.geometry.attributes.position) meshes.push(mesh);
     }
   });
   const candidates = buildCandidates(meshes);
