@@ -39,14 +39,6 @@ export function PhysicalMarkerPanel({
           Nouveau QR Code
         </Button>
         <Button
-          disabled={state.busy || !state.revision || Boolean(state.revision.supersededByRevisionId)}
-          onClick={() => {
-            controller.add("apriltag");
-          }}
-        >
-          Nouvel AprilTag
-        </Button>
-        <Button
           variant="secondary"
           disabled={state.busy}
           onClick={() => {

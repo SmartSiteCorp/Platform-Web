@@ -51,10 +51,7 @@ export async function openArModel(
   client: ArPreparationClient,
   model: ArModel,
 ): Promise<Partial<ArWorkspaceState>> {
-  const [bytes, configurations] = await Promise.all([
-    client.file(model.id),
-    client.configurations(model.id),
-  ]);
+  const bytes = await client.file(model.id);
   const loaded = await loadIfc(bytes);
   const ifcHash = await ifcFileHash(bytes).catch(() => null);
   return {
@@ -63,12 +60,11 @@ export async function openArModel(
     matrix: loaded.matrix,
     ifcMetadata: loaded.metadata,
     ifcHash,
-    configurations,
     points: [],
     calibration: defaultArCalibration(),
     name: "Recalage principal",
     dirty: false,
-    message: "Modèle prêt. Sélectionnez les repères A, B puis C.",
+    message: "Maquette prête.",
   };
 }
 

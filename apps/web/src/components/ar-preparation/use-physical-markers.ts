@@ -36,7 +36,7 @@ async function loadPhysicalData(
     draft: null,
     dirty: false,
     tool: "select",
-    message: "Choisissez Nouveau QR Code ou Nouvel AprilTag.",
+    message: "Choisissez « Nouveau QR Code » pour placer un marqueur.",
   };
 }
 function usePhysicalDirty(dirty: boolean, onDirty: (dirty: boolean) => void) {
