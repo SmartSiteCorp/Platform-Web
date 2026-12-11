@@ -157,6 +157,217 @@ export type UpdateOrganizationUserRolesRequestDto = {
     roleCodes: Array<string>;
 };
 
+export type ArModelResponseDto = {
+    id: string;
+    name: string;
+    createdAt: string;
+};
+
+export type ArTagIdsDto = {
+    A: number;
+    B: number;
+    C: number;
+};
+
+export type ArAprilTagsDto = {
+    family: 'tag36h11';
+    sizeMeters: number;
+    ids: ArTagIdsDto;
+};
+
+export type ArCalibrationDto = {
+    mode: 'on-device' | 'apriltag' | 'lidar-assisted';
+    aprilTags: ArAprilTagsDto;
+};
+
+export type ArCoordinateSystemDto = {
+    unit: 'meter';
+    upAxis: 'Y';
+    handedness: 'right';
+    modelToViewer: Array<number>;
+};
+
+export type ArPositionDto = {
+    x: number;
+    y: number;
+    z: number;
+};
+
+export type ArReferencePointDto = {
+    label: 'A' | 'B' | 'C';
+    description: string;
+    position: ArPositionDto;
+    expressId: number;
+    vertexIndex: number;
+    snapKind?: 'vertex' | 'intersection';
+    otherExpressId?: number;
+};
+
+export type CreateArConfigurationDto = {
+    calibration?: ArCalibrationDto;
+    schemaVersion: 1;
+    modelId: string;
+    name: string;
+    coordinateSystem: ArCoordinateSystemDto;
+    points: Array<ArReferencePointDto>;
+};
+
+export type ArConfigurationResponseDto = {
+    id: string;
+    name: string;
+    createdAt: string;
+    payload: CreateArConfigurationDto;
+};
+
+export type VectorDto = {
+    x: number;
+    y: number;
+    z: number;
+};
+
+export type QuaternionDto = {
+    x: number;
+    y: number;
+    z: number;
+    w: number;
+};
+
+export type PoseDto = {
+    position: VectorDto;
+    rotation: QuaternionDto;
+};
+
+export type IfcLevelResponseDto = {
+    expressId: number;
+    globalId: string | null;
+    name: string | null;
+    elevationMeters: number | null;
+};
+
+export type IfcSupportResponseDto = {
+    expressId: number;
+    globalId: string | null;
+    ifcClass: string;
+    name: string | null;
+    level: IfcLevelResponseDto | null;
+};
+
+export type IfcImportResponseDto = {
+    importer: 'web-ifc@0.0.77';
+    ifcSchema: string;
+    metersPerSourceUnit: number;
+    canonicalFrame: 'ifc-world-y-up-v1';
+    bimToViewerMatrix: [
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+        number
+    ];
+    bimToViewer: PoseDto;
+    supports: Array<IfcSupportResponseDto>;
+};
+
+export type PhysicalRevisionResponseDto = {
+    id: string;
+    siteId: string;
+    siteName?: string;
+    modelId: string;
+    lineageId: string;
+    revisionNumber: number;
+    previousRevisionId: string | null;
+    supersededByRevisionId: string | null;
+    fileSha256: string;
+    metadata: IfcImportResponseDto;
+    createdAt: string;
+};
+
+export type RegisterPhysicalRevisionDto = {
+    previousRevisionId?: string;
+};
+
+export type InstallationDimensionDto = {
+    origin: 'center' | 'left' | 'right' | 'top' | 'bottom' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+    kind: 'floor' | 'ceiling' | 'bottom-edge' | 'top-edge' | 'edge' | 'opening' | 'custom';
+    expressId: number;
+    reference: VectorDto;
+    axis: VectorDto;
+    lockedMeters?: number;
+};
+
+export type CoordinateDto = {
+    frame: 'ifc-world-y-up-v1';
+    unit: 'meter';
+    upAxis: 'Y';
+    handedness: 'right';
+};
+
+export type SymbolDto = {
+    widthMeters: number;
+    heightMeters: number;
+};
+
+export type PatternDto = {
+    type: 'qr' | 'apriltag';
+    content?: string;
+    family?: 'tag36h11';
+    tagId?: number;
+};
+
+export type MarkerSpatialDto = {
+    installationDimensions?: Array<InstallationDimensionDto>;
+    contract: 'smartsite.physical-marker-placement';
+    schemaVersion: 1;
+    modelRevisionId: string;
+    coordinateSystem: CoordinateDto;
+    bimMarker: PoseDto;
+    symbol: SymbolDto;
+    pattern: PatternDto;
+};
+
+export type PhysicalMarkerResponseDto = {
+    id: string;
+    markerId: string;
+    siteId: string;
+    modelRevisionId: string;
+    name: string;
+    spatial: MarkerSpatialDto;
+    support: IfcSupportResponseDto;
+    installationStatus: 'planned' | 'installed' | 'removed';
+    reviewStatus: 'current' | 'needs-review';
+    reviewReason: string | null;
+    version: number;
+    createdAt: string;
+    updatedAt: string;
+};
+
+export type CreatePhysicalMarkerDto = {
+    name: string;
+    spatial: MarkerSpatialDto;
+    supportExpressId: number;
+    installationStatus: 'planned' | 'installed' | 'removed';
+    existingMarkerId?: string;
+};
+
+export type UpdatePhysicalMarkerDto = {
+    name: string;
+    spatial: MarkerSpatialDto;
+    supportExpressId: number;
+    installationStatus: 'planned' | 'installed' | 'removed';
+    expectedVersion: number;
+};
+
 export type ArchitectDashboardStatsResponseDto = {
     accessibleProjectsCount: number;
     ifcFilesCount: number;
@@ -1051,6 +1262,201 @@ export type OrganizationUserRolesControllerRemoveUserRoleResponses = {
 };
 
 export type OrganizationUserRolesControllerRemoveUserRoleResponse = OrganizationUserRolesControllerRemoveUserRoleResponses[keyof OrganizationUserRolesControllerRemoveUserRoleResponses];
+
+export type ArPreparationControllerListData = {
+    body?: never;
+    path: {
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models';
+};
+
+export type ArPreparationControllerListResponses = {
+    200: Array<ArModelResponseDto>;
+};
+
+export type ArPreparationControllerListResponse = ArPreparationControllerListResponses[keyof ArPreparationControllerListResponses];
+
+export type ArPreparationControllerUploadData = {
+    body: {
+        file: Blob | File;
+    };
+    path: {
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models';
+};
+
+export type ArPreparationControllerUploadResponses = {
+    201: ArModelResponseDto;
+};
+
+export type ArPreparationControllerUploadResponse = ArPreparationControllerUploadResponses[keyof ArPreparationControllerUploadResponses];
+
+export type ArPreparationControllerFileData = {
+    body?: never;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/file';
+};
+
+export type ArPreparationControllerFileResponses = {
+    200: unknown;
+};
+
+export type ArPreparationControllerConfigurationsData = {
+    body?: never;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/configurations';
+};
+
+export type ArPreparationControllerConfigurationsResponses = {
+    200: Array<ArConfigurationResponseDto>;
+};
+
+export type ArPreparationControllerConfigurationsResponse = ArPreparationControllerConfigurationsResponses[keyof ArPreparationControllerConfigurationsResponses];
+
+export type ArPreparationControllerSaveData = {
+    body: CreateArConfigurationDto;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/configurations';
+};
+
+export type ArPreparationControllerSaveResponses = {
+    201: ArConfigurationResponseDto;
+};
+
+export type ArPreparationControllerSaveResponse = ArPreparationControllerSaveResponses[keyof ArPreparationControllerSaveResponses];
+
+export type ArModelRevisionsControllerGetData = {
+    body?: never;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/physical-revision';
+};
+
+export type ArModelRevisionsControllerGetResponses = {
+    200: PhysicalRevisionResponseDto;
+};
+
+export type ArModelRevisionsControllerGetResponse = ArModelRevisionsControllerGetResponses[keyof ArModelRevisionsControllerGetResponses];
+
+export type ArModelRevisionsControllerRegisterData = {
+    body: RegisterPhysicalRevisionDto;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/physical-revision';
+};
+
+export type ArModelRevisionsControllerRegisterResponses = {
+    201: PhysicalRevisionResponseDto;
+};
+
+export type ArModelRevisionsControllerRegisterResponse = ArModelRevisionsControllerRegisterResponses[keyof ArModelRevisionsControllerRegisterResponses];
+
+export type ArPhysicalMarkersControllerListData = {
+    body?: never;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/physical-markers';
+};
+
+export type ArPhysicalMarkersControllerListResponses = {
+    200: Array<PhysicalMarkerResponseDto>;
+};
+
+export type ArPhysicalMarkersControllerListResponse = ArPhysicalMarkersControllerListResponses[keyof ArPhysicalMarkersControllerListResponses];
+
+export type ArPhysicalMarkersControllerCreateData = {
+    body: CreatePhysicalMarkerDto;
+    path: {
+        modelId: string;
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/physical-markers';
+};
+
+export type ArPhysicalMarkersControllerCreateResponses = {
+    201: PhysicalMarkerResponseDto;
+};
+
+export type ArPhysicalMarkersControllerCreateResponse = ArPhysicalMarkersControllerCreateResponses[keyof ArPhysicalMarkersControllerCreateResponses];
+
+export type ArPhysicalMarkersControllerDeleteData = {
+    body?: never;
+    path: {
+        placementId: string;
+        modelId: string;
+        siteId: string;
+    };
+    query: {
+        expectedVersion: number;
+    };
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/physical-markers/{placementId}';
+};
+
+export type ArPhysicalMarkersControllerDeleteResponses = {
+    204: void;
+};
+
+export type ArPhysicalMarkersControllerDeleteResponse = ArPhysicalMarkersControllerDeleteResponses[keyof ArPhysicalMarkersControllerDeleteResponses];
+
+export type ArPhysicalMarkersControllerGetData = {
+    body?: never;
+    path: {
+        placementId: string;
+        modelId: string;
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/physical-markers/{placementId}';
+};
+
+export type ArPhysicalMarkersControllerGetResponses = {
+    200: PhysicalMarkerResponseDto;
+};
+
+export type ArPhysicalMarkersControllerGetResponse = ArPhysicalMarkersControllerGetResponses[keyof ArPhysicalMarkersControllerGetResponses];
+
+export type ArPhysicalMarkersControllerUpdateData = {
+    body: UpdatePhysicalMarkerDto;
+    path: {
+        placementId: string;
+        modelId: string;
+        siteId: string;
+    };
+    query?: never;
+    url: '/api/sites/{siteId}/ar-preparation/models/{modelId}/physical-markers/{placementId}';
+};
+
+export type ArPhysicalMarkersControllerUpdateResponses = {
+    200: PhysicalMarkerResponseDto;
+};
+
+export type ArPhysicalMarkersControllerUpdateResponse = ArPhysicalMarkersControllerUpdateResponses[keyof ArPhysicalMarkersControllerUpdateResponses];
 
 export type DashboardControllerGetArchitectDashboardData = {
     body?: never;

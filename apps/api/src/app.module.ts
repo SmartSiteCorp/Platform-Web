@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+import { ArPreparationModule } from "./ar-preparation/ar-preparation.module.js";
 import { ConfigModule } from "@nestjs/config";
 
 import { ArchitectRequestsModule } from "./architect-requests/architect-requests.module.js";
@@ -22,6 +23,7 @@ import { SitesModule } from "./sites/sites.module.js";
       isGlobal: true,
     }),
     ArchitectRequestsModule,
+    ArPreparationModule,
     AuthModule,
     DashboardModule,
     DatabaseModule,

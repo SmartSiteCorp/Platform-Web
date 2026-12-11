@@ -1,0 +1,321 @@
+{
+  "fixtureVersion": 1,
+  "revision": {
+    "id": "30000000-0000-4000-8000-000000000001",
+    "siteId": "30000000-0000-4000-8000-000000000002",
+    "modelId": "30000000-0000-4000-8000-000000000003",
+    "lineageId": "30000000-0000-4000-8000-000000000004",
+    "siteName": "Chantier de référence SmartSite",
+    "fileSha256": "29de122ed89db66d29aa1a1614ee69d2e095b70910827bf6b79e9bec938b8ec1",
+    "metadata": {
+      "importer": "web-ifc@0.0.77",
+      "ifcSchema": "IFC4",
+      "metersPerSourceUnit": 1,
+      "canonicalFrame": "ifc-world-y-up-v1",
+      "bimToViewer": {
+        "position": {
+          "x": -12,
+          "y": -3,
+          "z": 19.9
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      },
+      "bimToViewerMatrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -12, -3, 19.9, 1],
+      "supports": [
+        {
+          "expressId": 20,
+          "globalId": "1YvctVUKr0kugbFTf53O9L",
+          "ifcClass": "IfcWall",
+          "name": "Mur de pose avec ouverture",
+          "level": {
+            "expressId": 21,
+            "globalId": "2YvctVUKr0kugbFTf53O9L",
+            "name": "Niveau de test",
+            "elevationMeters": 3
+          }
+        },
+        {
+          "expressId": 35,
+          "globalId": "2ZvctVUKr0kugbFTf53O9L",
+          "ifcClass": "IfcWall",
+          "name": "Second mur de pose",
+          "level": {
+            "expressId": 21,
+            "globalId": "2YvctVUKr0kugbFTf53O9L",
+            "name": "Niveau de test",
+            "elevationMeters": 3
+          }
+        }
+      ]
+    },
+    "createdAt": "2026-12-05T00:00:00Z",
+    "revisionNumber": 1,
+    "previousRevisionId": null,
+    "supersededByRevisionId": null
+  },
+  "markers": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "markerId": "20000000-0000-4000-8000-000000000001",
+      "modelRevisionId": "30000000-0000-4000-8000-000000000001",
+      "siteId": "30000000-0000-4000-8000-000000000002",
+      "name": "QR - mur avec ouverture",
+      "spatial": {
+        "contract": "smartsite.physical-marker-placement",
+        "schemaVersion": 1,
+        "modelRevisionId": "30000000-0000-4000-8000-000000000001",
+        "coordinateSystem": {
+          "frame": "ifc-world-y-up-v1",
+          "unit": "meter",
+          "upAxis": "Y",
+          "handedness": "right"
+        },
+        "bimMarker": {
+          "position": {
+            "x": 9,
+            "y": 4.448296291314453,
+            "z": -19.9
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0.13052619222005157,
+            "w": 0.9914448613738104
+          }
+        },
+        "symbol": {
+          "widthMeters": 0.1,
+          "heightMeters": 0.1
+        },
+        "pattern": {
+          "type": "qr",
+          "content": "smartsite:phase1-reference:qr"
+        },
+        "installationDimensions": [
+          {
+            "expressId": 20,
+            "origin": "left",
+            "kind": "edge",
+            "axis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "reference": {
+              "x": 8,
+              "y": 6,
+              "z": -19.899999998509884
+            }
+          },
+          {
+            "expressId": 20,
+            "origin": "bottom",
+            "kind": "bottom-edge",
+            "axis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "reference": {
+              "x": 12,
+              "y": 3,
+              "z": -19.899999998509884
+            }
+          },
+          {
+            "expressId": 20,
+            "origin": "top",
+            "kind": "top-edge",
+            "axis": {
+              "x": 0,
+              "y": -1,
+              "z": 0
+            },
+            "reference": {
+              "x": 12,
+              "y": 6,
+              "z": -19.899999998509884
+            }
+          },
+          {
+            "expressId": 20,
+            "kind": "opening",
+            "origin": "right",
+            "axis": {
+              "x": -1,
+              "y": 0,
+              "z": 0
+            },
+            "reference": {
+              "x": 9.5,
+              "y": 4,
+              "z": -19.899999998509884
+            }
+          }
+        ]
+      },
+      "support": {
+        "expressId": 20,
+        "globalId": "1YvctVUKr0kugbFTf53O9L",
+        "ifcClass": "IfcWall",
+        "name": "Mur de pose avec ouverture",
+        "level": {
+          "expressId": 21,
+          "globalId": "2YvctVUKr0kugbFTf53O9L",
+          "name": "Niveau de test",
+          "elevationMeters": 3
+        }
+      },
+      "installationStatus": "planned",
+      "reviewStatus": "current",
+      "reviewReason": null,
+      "version": 1,
+      "createdAt": "2026-12-05T00:00:00Z",
+      "updatedAt": "2026-12-05T00:00:00Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "markerId": "20000000-0000-4000-8000-000000000002",
+      "modelRevisionId": "30000000-0000-4000-8000-000000000001",
+      "siteId": "30000000-0000-4000-8000-000000000002",
+      "name": "AprilTag 42 - second mur",
+      "spatial": {
+        "contract": "smartsite.physical-marker-placement",
+        "schemaVersion": 1,
+        "modelRevisionId": "30000000-0000-4000-8000-000000000001",
+        "coordinateSystem": {
+          "frame": "ifc-world-y-up-v1",
+          "unit": "meter",
+          "upAxis": "Y",
+          "handedness": "right"
+        },
+        "bimMarker": {
+          "position": {
+            "x": 17,
+            "y": 4.455230291207146,
+            "z": -19.9
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": -0.1993679344171972,
+            "w": 0.9799247046208296
+          }
+        },
+        "symbol": {
+          "widthMeters": 0.12,
+          "heightMeters": 0.12
+        },
+        "pattern": {
+          "type": "apriltag",
+          "family": "tag36h11",
+          "tagId": 42
+        },
+        "installationDimensions": [
+          {
+            "expressId": 35,
+            "origin": "left",
+            "kind": "edge",
+            "axis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "reference": {
+              "x": 15,
+              "y": 6,
+              "z": -19.899999998509884
+            }
+          },
+          {
+            "expressId": 35,
+            "origin": "bottom",
+            "kind": "bottom-edge",
+            "axis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "reference": {
+              "x": 15,
+              "y": 3,
+              "z": -19.899999998509884
+            }
+          },
+          {
+            "expressId": 35,
+            "origin": "top",
+            "kind": "top-edge",
+            "axis": {
+              "x": 0,
+              "y": -1,
+              "z": 0
+            },
+            "reference": {
+              "x": 19,
+              "y": 6,
+              "z": -19.899999998509884
+            }
+          }
+        ]
+      },
+      "support": {
+        "expressId": 35,
+        "globalId": "2ZvctVUKr0kugbFTf53O9L",
+        "ifcClass": "IfcWall",
+        "name": "Second mur de pose",
+        "level": {
+          "expressId": 21,
+          "globalId": "2YvctVUKr0kugbFTf53O9L",
+          "name": "Niveau de test",
+          "elevationMeters": 3
+        }
+      },
+      "installationStatus": "planned",
+      "reviewStatus": "current",
+      "reviewReason": null,
+      "version": 1,
+      "createdAt": "2026-12-05T00:00:00Z",
+      "updatedAt": "2026-12-05T00:00:00Z"
+    }
+  ],
+  "controlPoints": [
+    {
+      "name": "Angle inférieur gauche mur 1",
+      "position": {
+        "x": 8,
+        "y": 3,
+        "z": -19.9
+      }
+    },
+    {
+      "name": "Angle supérieur droit mur 1",
+      "position": {
+        "x": 12,
+        "y": 6,
+        "z": -19.9
+      }
+    },
+    {
+      "name": "Angle inférieur droit mur 2",
+      "position": {
+        "x": 19,
+        "y": 3,
+        "z": -19.9
+      }
+    },
+    {
+      "name": "Angle arrière supérieur gauche mur 2",
+      "position": {
+        "x": 15,
+        "y": 6,
+        "z": -20.1
+      }
+    }
+  ]
+}

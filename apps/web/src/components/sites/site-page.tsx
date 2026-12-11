@@ -15,6 +15,7 @@ import {
 } from "./site-page-services";
 import { SiteIntervenantsSection } from "./site-intervenants-section";
 import { SiteDocumentsSection } from "./site-documents-section";
+import { SiteArPreparationLink } from "./site-ar-preparation-link";
 
 interface SitePageProps extends SitePageServiceOverrides {
   readonly siteId: string;
@@ -61,6 +62,11 @@ export function SitePage({ siteId, ...serviceOverrides }: SitePageProps) {
             siteId={siteId}
             submitUpload={services.uploader}
           />
+          {session?.user.roles.some((role) =>
+            ["administrateur", "chef_chantier", "architecte"].includes(role),
+          ) ? (
+            <SiteArPreparationLink siteId={siteId} />
+          ) : null}
         </div>
       </section>
     </main>
@@ -93,7 +99,8 @@ function SitePageIntro() {
           Fiche chantier
         </h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          Consultez le planning, gérez les intervenants et les documents associés à ce chantier.
+          Consultez le planning, gérez les intervenants, les documents et la préparation AR du
+          chantier.
         </p>
       </div>
     </div>
