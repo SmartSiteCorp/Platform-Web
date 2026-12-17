@@ -7,6 +7,7 @@ import type {
   ListPartnerRequestsResult,
   PartnerRequestDetails,
   PartnerRequestsRepositoryPort,
+  PartnerRequestStatus,
   PartnerType,
 } from "./partner-requests.types.js";
 
@@ -17,7 +18,10 @@ interface PartnerRequestRow extends QueryResultRow {
   readonly site_name: string;
   readonly mission_description: string | null;
   readonly requested_date: string | null;
-  readonly status: string;
+  readonly status: PartnerRequestStatus;
+  readonly requested_by_id: string;
+  readonly requested_by_first_name: string;
+  readonly requested_by_last_name: string;
   readonly created_at: Date;
   readonly updated_at: Date;
 }
@@ -105,10 +109,14 @@ export class PartnerRequestsRepository implements PartnerRequestsRepositoryPort 
           architect_requests.mission_description,
           architect_requests.requested_date::text AS requested_date,
           architect_requests.status::text AS status,
+          users.id AS requested_by_id,
+          users.first_name AS requested_by_first_name,
+          users.last_name AS requested_by_last_name,
           architect_requests.created_at,
           architect_requests.updated_at
         FROM architect_requests
         INNER JOIN sites ON sites.id = architect_requests.site_id
+        INNER JOIN users ON users.id = architect_requests.requested_by
         WHERE architect_requests.organization_id = $1
           AND architect_requests.site_id IN (SELECT site_id FROM accessible_sites)
           AND ($4::text IS NULL OR $4::text = 'architect')
@@ -124,10 +132,14 @@ export class PartnerRequestsRepository implements PartnerRequestsRepositoryPort 
           drone_requests.mission_description,
           drone_requests.requested_date::text AS requested_date,
           drone_requests.status::text AS status,
+          users.id AS requested_by_id,
+          users.first_name AS requested_by_first_name,
+          users.last_name AS requested_by_last_name,
           drone_requests.created_at,
           drone_requests.updated_at
         FROM drone_requests
         INNER JOIN sites ON sites.id = drone_requests.site_id
+        INNER JOIN users ON users.id = drone_requests.requested_by
         WHERE drone_requests.organization_id = $1
           AND drone_requests.site_id IN (SELECT site_id FROM accessible_sites)
           AND ($4::text IS NULL OR $4::text = 'drone')
@@ -142,6 +154,11 @@ export class PartnerRequestsRepository implements PartnerRequestsRepositoryPort 
       id: row.id,
       missionDescription: row.mission_description,
       partnerType: row.partner_type,
+      requestedBy: {
+        firstName: row.requested_by_first_name,
+        id: row.requested_by_id,
+        lastName: row.requested_by_last_name,
+      },
       requestedDate: row.requested_date,
       siteId: row.site_id,
       siteName: row.site_name,

@@ -68,6 +68,19 @@ it("liste les demandes d'architecte et de droniste d'un chantier", async () => {
   expect(body.items.map((item) => item.partnerType).sort()).toEqual(["architect", "drone"]);
   expect(body.items.every((item) => item.siteId === siteId)).toBe(true);
   expect(body.items.every((item) => item.siteName === "Chantier Test")).toBe(true);
+  expect(body.items.every((item) => item.status === "pending")).toBe(true);
+  expect(body.items.map((item) => item.missionDescription).sort()).toEqual([
+    "Expertise structure",
+    "Relevé topographique",
+  ]);
+  for (const item of body.items) {
+    expect(item.requestedBy).toEqual({
+      firstName: account.request.firstName,
+      id: account.response.user.id,
+      lastName: account.request.lastName,
+    });
+    expect(Object.keys(item.requestedBy).sort()).toEqual(["firstName", "id", "lastName"]);
+  }
 });
 
 it("retourne une liste vide lorsqu'aucune demande n'existe", async () => {

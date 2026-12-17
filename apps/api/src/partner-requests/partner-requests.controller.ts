@@ -16,6 +16,7 @@ import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
 import { ApiErrorResponseDto } from "../shared/http/api-error-response.dto.js";
 import { ListPartnerRequestsQueryDto, PartnerRequestsResponseDto } from "./partner-requests.dto.js";
 import { PartnerRequestsService } from "./partner-requests.service.js";
+import { partnerTypes } from "./partner-requests.types.js";
 
 @ApiBearerAuth()
 @ApiTags("Partenaires")
@@ -33,7 +34,7 @@ export class PartnerRequestsController {
   })
   @ApiQuery({
     description: "Filtre optionnel sur le type de partenaire.",
-    enum: ["architect", "drone"],
+    enum: partnerTypes,
     name: "partnerType",
     required: false,
   })

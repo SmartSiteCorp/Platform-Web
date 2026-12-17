@@ -1,4 +1,20 @@
-export type PartnerType = "architect" | "drone";
+export const partnerTypes = ["architect", "drone"] as const;
+export type PartnerType = (typeof partnerTypes)[number];
+
+export const partnerRequestStatuses = [
+  "pending",
+  "accepted",
+  "rejected",
+  "cancelled",
+  "completed",
+] as const;
+export type PartnerRequestStatus = (typeof partnerRequestStatuses)[number];
+
+export interface PartnerRequestRequester {
+  readonly id: string;
+  readonly firstName: string;
+  readonly lastName: string;
+}
 
 export interface PartnerRequestDetails {
   readonly id: string;
@@ -7,7 +23,8 @@ export interface PartnerRequestDetails {
   readonly siteName: string;
   readonly missionDescription: string | null;
   readonly requestedDate: string | null;
-  readonly status: string;
+  readonly status: PartnerRequestStatus;
+  readonly requestedBy: PartnerRequestRequester;
   readonly createdAt: string;
   readonly updatedAt: string;
 }
