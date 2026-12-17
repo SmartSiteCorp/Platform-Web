@@ -55,4 +55,19 @@ describe("AppHeader", () => {
       "/dashboard/drone-operator",
     );
   });
+
+  it("affiche le lien vers les demandes de partenaires quand il est autorise", () => {
+    render(<AppHeader activeItem="partner-requests" showPartnerRequestsLink={true} />);
+
+    expect(screen.getByRole("link", { name: "Demandes partenaires" })).toHaveAttribute(
+      "href",
+      "/partner-requests",
+    );
+  });
+
+  it("masque le lien vers les demandes de partenaires par defaut", () => {
+    render(<AppHeader activeItem="dashboard" />);
+
+    expect(screen.queryByRole("link", { name: "Demandes partenaires" })).not.toBeInTheDocument();
+  });
 });

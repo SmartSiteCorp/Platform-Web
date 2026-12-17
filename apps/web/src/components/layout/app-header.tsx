@@ -1,4 +1,4 @@
-import { Bell, LayoutDashboard, Settings } from "lucide-react";
+import { Bell, Handshake, LayoutDashboard, Settings } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -7,11 +7,12 @@ import type { DashboardPath } from "@/lib/dashboard-routing";
 import { cn } from "@/lib/utils";
 import { LogoutButton } from "./logout-button";
 
-type AppHeaderItem = "dashboard" | "organization-settings";
+type AppHeaderItem = "dashboard" | "organization-settings" | "partner-requests";
 
 interface AppHeaderProps {
   readonly activeItem: AppHeaderItem;
   readonly dashboardHref?: DashboardPath;
+  readonly showPartnerRequestsLink?: boolean;
   readonly showSettingsLink?: boolean;
 }
 
@@ -23,6 +24,7 @@ interface HeaderNavItem {
 
 const headerNavItems: readonly HeaderNavItem[] = [
   { icon: LayoutDashboard, id: "dashboard", label: "Dashboard" },
+  { icon: Handshake, id: "partner-requests", label: "Demandes partenaires" },
   {
     icon: Settings,
     id: "organization-settings",
@@ -33,6 +35,7 @@ const headerNavItems: readonly HeaderNavItem[] = [
 export function AppHeader({
   activeItem,
   dashboardHref = "/dashboard",
+  showPartnerRequestsLink = false,
   showSettingsLink = false,
 }: AppHeaderProps) {
   return (
@@ -43,6 +46,7 @@ export function AppHeader({
           <HeaderNav
             activeItem={activeItem}
             dashboardHref={dashboardHref}
+            showPartnerRequestsLink={showPartnerRequestsLink}
             showSettingsLink={showSettingsLink}
           />
           <button
@@ -76,18 +80,24 @@ function HeaderBrand() {
 function HeaderNav({
   activeItem,
   dashboardHref,
+  showPartnerRequestsLink,
   showSettingsLink,
 }: {
   readonly activeItem: AppHeaderItem;
   readonly dashboardHref: DashboardPath;
+  readonly showPartnerRequestsLink: boolean;
   readonly showSettingsLink: boolean;
 }) {
-  const visibleItems = headerNavItems.filter(
-    (item) => item.id !== "organization-settings" || showSettingsLink,
-  );
+  const visibleItems = headerNavItems.filter((item) => {
+    if (item.id === "organization-settings") {
+      return showSettingsLink;
+    }
+
+    return item.id !== "partner-requests" || showPartnerRequestsLink;
+  });
 
   return (
-    <nav aria-label="Navigation principale" className="flex items-center gap-2">
+    <nav aria-label="Navigation principale" className="flex flex-wrap items-center gap-2">
       {visibleItems.map((item) => (
         <HeaderNavLink
           activeItem={activeItem}
@@ -125,6 +135,14 @@ function HeaderNavLink({
   if (item.id === "dashboard") {
     return (
       <Link className={linkClasses} href={dashboardHref}>
+        {linkContent}
+      </Link>
+    );
+  }
+
+  if (item.id === "partner-requests") {
+    return (
+      <Link className={linkClasses} href="/partner-requests">
         {linkContent}
       </Link>
     );

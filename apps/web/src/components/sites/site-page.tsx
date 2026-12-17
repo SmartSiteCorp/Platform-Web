@@ -33,7 +33,7 @@ export function SitePage({ siteId, ...serviceOverrides }: SitePageProps) {
 
   return (
     <main className="min-h-screen bg-background">
-      <AppHeader activeItem="dashboard" />
+      <AppHeader activeItem="dashboard" showPartnerRequestsLink={permissions.canRequestPartner} />
       <section className="container py-8">
         <SitePageIntro />
         <div className="space-y-6">
@@ -55,6 +55,7 @@ export function SitePage({ siteId, ...serviceOverrides }: SitePageProps) {
           <PartnerRequestBlock
             canRequestPartner={permissions.canRequestPartner}
             services={services}
+            siteId={siteId}
           />
           <SiteDocumentsSection
             downloadDocument={services.downloader}

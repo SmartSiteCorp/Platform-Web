@@ -28,14 +28,24 @@ export function WorkerTasksBlock({ canViewWorkerTasks, services, siteId }: Worke
 interface PartnerRequestBlockProps {
   readonly canRequestPartner: boolean;
   readonly services: SitePageServices;
+  readonly siteId: string;
 }
 
-export function PartnerRequestBlock({ canRequestPartner, services }: PartnerRequestBlockProps) {
+export function PartnerRequestBlock({
+  canRequestPartner,
+  services,
+  siteId,
+}: PartnerRequestBlockProps) {
   if (!canRequestPartner) {
     return null;
   }
 
-  return <PartnerRequestSection submitPartnerRequest={services.partnerRequestSubmitter} />;
+  return (
+    <PartnerRequestSection
+      siteId={siteId}
+      submitPartnerRequest={services.partnerRequestSubmitter}
+    />
+  );
 }
 
 interface PlanningBlockProps {
