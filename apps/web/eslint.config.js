@@ -7,6 +7,7 @@ export default tseslint.config(
   {
     ignores: [
       ".next",
+      ".next-physical-smoke",
       "coverage",
       "eslint.config.js",
       "next-env.d.ts",
