@@ -3,15 +3,18 @@ import { IsIn, IsInt, IsOptional, IsUUID, Max, Min } from "class-validator";
 import { Type } from "class-transformer";
 
 import {
+  partnerRequestStatuses,
   partnerRequestsDefaultPageSize,
   partnerRequestsMaxPageSize,
+  partnerTypes,
+  type PartnerRequestStatus,
   type PartnerType,
 } from "./partner-requests.types.js";
 
 export class ListPartnerRequestsQueryDto {
-  @ApiPropertyOptional({ enum: ["architect", "drone"], example: "architect" })
+  @ApiPropertyOptional({ enum: partnerTypes, example: "architect" })
   @IsOptional()
-  @IsIn(["architect", "drone"], {
+  @IsIn(partnerTypes, {
     message: "Le type de partenaire doit être 'architect' ou 'drone'.",
   })
   public readonly partnerType?: PartnerType;
@@ -45,11 +48,22 @@ export class ListPartnerRequestsQueryDto {
   public readonly pageSize?: number;
 }
 
+export class PartnerRequestRequesterResponseDto {
+  @ApiProperty({ example: "f47ac10b-58cc-4372-a567-0e02b2c3d479", type: String })
+  public readonly id!: string;
+
+  @ApiProperty({ example: "Camille", type: String })
+  public readonly firstName!: string;
+
+  @ApiProperty({ example: "Martin", type: String })
+  public readonly lastName!: string;
+}
+
 export class PartnerRequestResponseDto {
   @ApiProperty({ example: "f47ac10b-58cc-4372-a567-0e02b2c3d479", type: String })
   public readonly id!: string;
 
-  @ApiProperty({ enum: ["architect", "drone"], example: "architect" })
+  @ApiProperty({ enum: partnerTypes, example: "architect" })
   public readonly partnerType!: PartnerType;
 
   @ApiProperty({ example: "a567-0e02b2c3d479-f47ac10b", type: String })
@@ -68,8 +82,11 @@ export class PartnerRequestResponseDto {
   @ApiProperty({ example: "2026-07-01", nullable: true, type: String })
   public readonly requestedDate!: string | null;
 
-  @ApiProperty({ example: "pending", type: String })
-  public readonly status!: string;
+  @ApiProperty({ enum: partnerRequestStatuses, example: "pending" })
+  public readonly status!: PartnerRequestStatus;
+
+  @ApiProperty({ type: PartnerRequestRequesterResponseDto })
+  public readonly requestedBy!: PartnerRequestRequesterResponseDto;
 
   @ApiProperty({ example: "2026-06-01T10:00:00.000Z", type: String })
   public readonly createdAt!: string;
