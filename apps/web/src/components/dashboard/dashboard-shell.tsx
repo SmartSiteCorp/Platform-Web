@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { RegisterResponseDto, SiteManagerDashboardResponseDto } from "@/generated/api";
 import { clearAuthSession, isOrganizationAdmin } from "@/lib/auth-session";
 import { loadSiteManagerDashboard, type LoadSiteManagerDashboardResult } from "@/lib/dashboard";
+import { canViewPartnerRequests } from "@/lib/partner-request-permissions";
 import { useRequiredAuthSession } from "@/lib/use-auth-session";
 import { SiteManagerDashboard } from "./site-manager-dashboard";
 
@@ -70,7 +71,11 @@ export function DashboardShell({
 
   return (
     <main className="min-h-screen bg-background">
-      <AppHeader activeItem="dashboard" showSettingsLink={isOrganizationAdmin(session)} />
+      <AppHeader
+        activeItem="dashboard"
+        showPartnerRequestsLink={canViewPartnerRequests(session)}
+        showSettingsLink={isOrganizationAdmin(session)}
+      />
 
       <section className="container py-8">
         <Suspense fallback={<DashboardLoadingCard message="Chargement du dashboard..." />}>
