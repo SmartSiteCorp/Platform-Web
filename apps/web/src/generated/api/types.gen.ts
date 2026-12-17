@@ -483,6 +483,12 @@ export type HealthResponseDto = {
     timestamp: string;
 };
 
+export type PartnerRequestRequesterResponseDto = {
+    id: string;
+    firstName: string;
+    lastName: string;
+};
+
 export type PartnerRequestResponseDto = {
     id: string;
     partnerType: 'architect' | 'drone';
@@ -490,7 +496,8 @@ export type PartnerRequestResponseDto = {
     siteName: string;
     missionDescription: string | null;
     requestedDate: string | null;
-    status: string;
+    status: 'pending' | 'accepted' | 'rejected' | 'cancelled' | 'completed';
+    requestedBy: PartnerRequestRequesterResponseDto;
     createdAt: string;
     updatedAt: string;
 };
